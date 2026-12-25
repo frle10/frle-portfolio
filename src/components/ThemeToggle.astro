@@ -5,8 +5,12 @@ import Icon from './Icon.astro';
 <theme-toggle>
   <button>
     <span class="sr-only">Dark theme</span>
-    <span class="icon light"><Icon icon="sun" /></span>
-    <span class="icon dark"><Icon icon="moon-stars" /></span>
+    <span class="icon light">
+      <Icon icon="sun" />
+    </span>
+    <span class="icon dark">
+      <Icon icon="moon-stars" />
+    </span>
   </button>
 </theme-toggle>
 
@@ -110,8 +114,10 @@ import Icon from './Icon.astro';
       });
     }
 
+    // Read what is on screen, not `localStorage`: that is empty until the first click, so a visitor
+    // following a dark system preference would see a dark page with the toggle reporting light.
     isDark() {
-      return localStorage.getItem('theme') === 'dark';
+      return document.documentElement.classList.contains('theme-dark');
     }
 
     setButtonState() {
