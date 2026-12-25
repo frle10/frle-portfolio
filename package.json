@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "playwright test",
     "astro": "astro"
   },
   "dependencies": {
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.5",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "^6.0.3"

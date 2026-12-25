@@ -11,13 +11,20 @@ pnpm install         # install deps
 pnpm dev             # dev server at http://localhost:4321
 pnpm build           # static build to ./dist/
 pnpm preview         # serve ./dist/ locally
+pnpm test            # Playwright tests; builds first, serves on port 4322
 pnpm exec astro check         # type-check (no script for this yet)
 pnpm exec prettier --write .  # format (no script for this yet)
 ```
 
-There is no test suite and no linter. `astro check` is the only correctness gate — keep it at
-0 errors / 0 warnings / 0 hints. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs it plus
-`prettier --check .` on every PR and on `main`; both must pass before merging.
+There is no linter. Three gates run in [.github/workflows/ci.yml](.github/workflows/ci.yml) on every
+PR and on `main`, and all must pass before merging: `astro check` (keep it at 0 errors / 0 warnings /
+0 hints), `prettier --check .`, and the Playwright suite in [tests/](tests/).
+
+The tests cover page loads, internal links, theme, navigation and the mobile menu, in Chromium only,
+against the production build. They check behaviour, not appearance. New Markdown projects are picked
+up automatically; a new static route must be added to `pagePaths` in
+[tests/fixtures.ts](tests/fixtures.ts), and the sitemap test fails until it is. External links are
+deliberately not tested. New machines need `pnpm exec playwright install chromium` once.
 
 Verified working: `pnpm build` produces 9 pages in ~1s cold (sharp processing ~7 images; warm
 builds reuse the `node_modules/.astro` image cache) for a 2.5MB `dist/`; `pnpm dev` serves `/`,

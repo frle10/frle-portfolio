@@ -28,11 +28,13 @@ The dev server runs at [localhost:4321](http://localhost:4321).
 | `pnpm dev`                     | Dev server at `localhost:4321`               |
 | `pnpm build`                   | Static build to `./dist/`                    |
 | `pnpm preview`                 | Serve `./dist/` locally                      |
+| `pnpm test`                    | Playwright tests against a fresh build       |
 | `pnpm exec astro check`        | Type-check — expected to stay at zero errors |
 | `pnpm exec prettier --write .` | Format; the repo is kept fully formatted     |
 
-There is no test suite. CI runs `astro check` and `prettier --check .` on every pull request and on
-`main`; Netlify handles the deploy separately.
+The tests need a browser once per machine: `pnpm exec playwright install chromium`. CI runs them,
+`astro check` and `prettier --check .` on every pull request and on `main`; Netlify handles the deploy
+separately.
 
 ## Structure
 
