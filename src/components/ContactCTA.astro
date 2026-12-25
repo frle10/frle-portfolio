@@ -49,20 +49,18 @@ const socialLinks: SocialLink[] = [
     </div>
 
     <div class="socials">
-      {
-        socialLinks.map(link => (
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={link.aria}
-            class="social-link"
-            data-tooltip={link.label}
-          >
-            <Icon icon={link.icon} size="2em" />
-          </a>
-        ))
-      }
+      {socialLinks.map(link => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={link.aria}
+          class="social-link"
+          data-tooltip={link.label}
+        >
+          <Icon icon={link.icon} size="2em" />
+        </a>
+      ))}
     </div>
   </div>
 </aside>

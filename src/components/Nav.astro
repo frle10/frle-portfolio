@@ -41,15 +41,18 @@ const isCurrentPage = (href: string) => {
       <template>
         <button class="menu-button" aria-expanded="false" aria-controls="menu-content">
           <span class="sr-only">Menu</span>
-          <span class="icon-menu"><Icon icon="list" /></span>
-          <span class="icon-close"><Icon icon="x" /></span>
+          <span class="icon-menu">
+            <Icon icon="list" />
+          </span>
+          <span class="icon-close">
+            <Icon icon="x" />
+          </span>
         </button>
       </template>
     </menu-button>
   </div>
 
-  {
-    /*
+  {/*
     Rendered open, and collapsed by script. The previous default was `hidden` in the server HTML
     with only script to reveal it — so if that script failed to run while JS was still enabled,
     <noscript> did not apply and the page had no navigation at all, on every viewport. Defaulting
@@ -57,37 +60,32 @@ const isCurrentPage = (href: string) => {
 
     That also makes a <noscript> copy of the links unnecessary: without JS the button (which lives
     in the <template> above) never renders, and this stays open.
-  */
-  }
+  */}
   <div id="menu-content" class="menu-content">
     <ul class="nav-items">
-      {
-        textLinks.map(({ label, href }) => (
-          <li>
-            <a aria-current={isCurrentPage(href) ? 'page' : undefined} class="link" href={href}>
-              {label}
-            </a>
-          </li>
-        ))
-      }
+      {textLinks.map(({ label, href }) => (
+        <li>
+          <a aria-current={isCurrentPage(href) ? 'page' : undefined} class="link" href={href}>
+            {label}
+          </a>
+        </li>
+      ))}
     </ul>
 
     <div class="menu-footer">
       <div class="socials">
-        {
-          iconLinks.map(({ href, icon, label }) => (
-            <a
-              target="_blank"
-              href={href}
-              class="social"
-              rel="noopener noreferrer"
-              data-tooltip={label}
-            >
-              <span class="sr-only">{label}</span>
-              <Icon icon={icon} size="2em" />
-            </a>
-          ))
-        }
+        {iconLinks.map(({ href, icon, label }) => (
+          <a
+            target="_blank"
+            href={href}
+            class="social"
+            rel="noopener noreferrer"
+            data-tooltip={label}
+          >
+            <span class="sr-only">{label}</span>
+            <Icon icon={icon} size="2em" />
+          </a>
+        ))}
       </div>
 
       <div class="theme-toggle">
@@ -96,14 +94,12 @@ const isCurrentPage = (href: string) => {
     </div>
   </div>
 
-  {
-    /*
+  {/*
     Collapses the menu during parse, before first paint, so defaulting it to open above does not
     flash an open dropdown on mobile hard loads. Deliberately inline and separate from the module
     below: a module script is deferred, and if it fails this must not be what keeps the menu
     reachable. Soft navigations are covered by connectedCallback, which runs before paint.
-  */
-  }
+  */}
   <script is:inline>
     if (window.matchMedia('(max-width: 61.99em)').matches) {
       document.getElementById('menu-content').hidden = true;

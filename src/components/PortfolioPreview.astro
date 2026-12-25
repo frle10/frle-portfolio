@@ -15,7 +15,9 @@ const { data, id } = Astro.props.project;
     <div class="details">
       <p>{data.description}</p>
       <div class="tags">
-        {data.tags.map(tag => <span class="tag">{tag}</span>)}
+        {data.tags.map(tag => (
+          <span class="tag">{tag}</span>
+        ))}
       </div>
     </div>
   </div>

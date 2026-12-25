@@ -10,7 +10,7 @@ custom elements, and all CSS is hand-written against a small set of design token
 
 ## Getting started
 
-Requires Node 24 (see [.nvmrc](.nvmrc); Astro 7 itself needs >=22.12.0) and pnpm, which comes from
+Requires Node 24 (see [.nvmrc](.nvmrc); Astro 7 itself needs >=22.23.4) and pnpm, which comes from
 corepack — no separate install, and the version is pinned by `packageManager` in
 [package.json](package.json).
 
