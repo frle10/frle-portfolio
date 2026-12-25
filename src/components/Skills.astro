@@ -34,22 +34,20 @@ const skillsData: SkillData[] = [
 ---
 
 <section class="skills-grid">
-  {
-    skillsData.map(skill => (
-      <div class="skill-card">
-        <div class="icon-wrapper">
-          <Icon icon={skill.icon} color="var(--accent-regular)" size="2.5rem" gradient />
-        </div>
-        <h2 set:html={skill.title} />
-        <p>{skill.description}</p>
-        <ul class="tech-list" role="list">
-          {skill.tools.map(tool => (
-            <li>{tool}</li>
-          ))}
-        </ul>
+  {skillsData.map(skill => (
+    <div class="skill-card">
+      <div class="icon-wrapper">
+        <Icon icon={skill.icon} color="var(--accent-regular)" size="2.5rem" gradient />
       </div>
-    ))
-  }
+      <h2 set:html={skill.title} />
+      <p>{skill.description}</p>
+      <ul class="tech-list" role="list">
+        {skill.tools.map(tool => (
+          <li>{tool}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
 </section>
 
 <style>

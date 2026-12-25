@@ -11,17 +11,24 @@ pnpm install         # install deps
 pnpm dev             # dev server at http://localhost:4321
 pnpm build           # static build to ./dist/
 pnpm preview         # serve ./dist/ locally
+pnpm test            # Playwright tests; builds first, serves on port 4322
 pnpm exec astro check         # type-check (no script for this yet)
 pnpm exec prettier --write .  # format (no script for this yet)
 ```
 
-There is no test suite and no linter. `astro check` is the only correctness gate — keep it at
-0 errors / 0 warnings / 0 hints. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs it plus
-`prettier --check .` on every PR and on `main`; both must pass before merging.
+There is no linter. Three gates run in [.github/workflows/ci.yml](.github/workflows/ci.yml) on every
+PR and on `main`, and all must pass before merging: `astro check` (keep it at 0 errors / 0 warnings /
+0 hints), `prettier --check .`, and the Playwright suite in [tests/](tests/).
+
+The tests cover page loads, internal links, theme, navigation and the mobile menu, in Chromium only,
+against the production build. They check behaviour, not appearance. New Markdown projects are picked
+up automatically; a new static route must be added to `pagePaths` in
+[tests/fixtures.ts](tests/fixtures.ts), and the sitemap test fails until it is. External links are
+deliberately not tested. New machines need `pnpm exec playwright install chromium` once.
 
 Verified working: `pnpm build` produces 9 pages in ~1s cold (sharp processing ~7 images; warm
-builds reuse the `node_modules/.astro` image cache) for a 3.1MB `dist/`; `pnpm dev` serves `/`,
-`/work/`, and `/work/<slug>/` with 200s. Requires Node >=22.12.0 (Astro 7 engine constraint).
+builds reuse the `node_modules/.astro` image cache) for a 2.5MB `dist/`; `pnpm dev` serves `/`,
+`/work/`, and `/work/<slug>/` with 200s. Requires Node >=22.23.4 (Astro 7 engine constraint).
 
 ## Architecture
 
@@ -86,7 +93,7 @@ prunes the unreferenced ones — except the prune never fires for content-collec
 content runtime rehydrates `data.img` by traversing the entry with `neotraverse`, which walks into
 the `ImageMetadata` proxy, and any property read is exactly what marks an original as referenced
 ([astro#11887](https://github.com/withastro/astro/issues/11887), open since 2024). So every source
-ships whole, unreferenced, forever. At 840KB of sources that is 831KB of dead weight in a 3.1MB
+ships whole, unreferenced, forever. At 840KB of sources that is 831KB of dead weight in a 2.5MB
 `dist/` — ignorable. At 12MB it was most of the build. Do not "fix" it with a post-build pruning
 script; that trades a silent-deletion hazard for bytes nobody downloads.
 
@@ -250,3 +257,12 @@ Worth knowing before proposing changes; these are current facts, not a backlog:
   commits permanently, so server-side storage would not shrink at all — only fresh clones would.
   Not worth breaking every SHA for a second of clone time. Do not re-propose without a new reason.
 - ~~Theme is lost on soft navigation.~~ Fixed — see [Theming](#theming).
+- **Majors held back on 2026-12-25**, each for a reason worth re-checking before upgrading:
+  - TypeScript 7: `@astrojs/check` 0.9.12 peers on `^5 || ^6`.
+  - Node 26 / pnpm 12: Node 25+ no longer bundles corepack, which CI and Netlify both use to install
+    pnpm, and Netlify builds with that pair were
+    [reported failing](https://answers.netlify.com/t/corepack-pnpm-12-node-26/170141). Netlify has
+    since upgraded corepack, but nobody there has confirmed the fix. Try it on a deploy preview.
+- `pnpm audit` reports 9 advisories, all `css-what`/`domutils` under `astro > svgo > css-select`.
+  They are denial-of-service or selector-injection issues needing hostile SVG/CSS input at build
+  time, and svgo 4.1.0 pins the affected majors. Wait for svgo rather than forcing overrides.

@@ -10,7 +10,7 @@ custom elements, and all CSS is hand-written against a small set of design token
 
 ## Getting started
 
-Requires Node 24 (see [.nvmrc](.nvmrc); Astro 7 itself needs >=22.12.0) and pnpm, which comes from
+Requires Node 24 (see [.nvmrc](.nvmrc); Astro 7 itself needs >=22.23.4) and pnpm, which comes from
 corepack — no separate install, and the version is pinned by `packageManager` in
 [package.json](package.json).
 
@@ -28,11 +28,13 @@ The dev server runs at [localhost:4321](http://localhost:4321).
 | `pnpm dev`                     | Dev server at `localhost:4321`               |
 | `pnpm build`                   | Static build to `./dist/`                    |
 | `pnpm preview`                 | Serve `./dist/` locally                      |
+| `pnpm test`                    | Playwright tests against a fresh build       |
 | `pnpm exec astro check`        | Type-check — expected to stay at zero errors |
 | `pnpm exec prettier --write .` | Format; the repo is kept fully formatted     |
 
-There is no test suite. CI runs `astro check` and `prettier --check .` on every pull request and on
-`main`; Netlify handles the deploy separately.
+The tests need a browser once per machine: `pnpm exec playwright install chromium`. CI runs them,
+`astro check` and `prettier --check .` on every pull request and on `main`; Netlify handles the deploy
+separately.
 
 ## Structure
 

@@ -38,9 +38,18 @@ const projects = (await getCollection('work'))
           align="start"
         >
           <div class="roles">
-            <Pill><Icon icon="code" size="1.33em" />Full Stack Engineer</Pill>
-            <Pill><Icon icon="strategy" size="1.33em" />Solution Architect</Pill>
-            <Pill><Icon icon="pencil-line" size="1.33em" />Writer in Progress</Pill>
+            <Pill>
+              <Icon icon="code" size="1.33em" />
+              Full Stack Engineer
+            </Pill>
+            <Pill>
+              <Icon icon="strategy" size="1.33em" />
+              Solution Architect
+            </Pill>
+            <Pill>
+              <Icon icon="pencil-line" size="1.33em" />
+              Writer in Progress
+            </Pill>
           </div>
         </Hero>
 
@@ -71,13 +80,11 @@ const projects = (await getCollection('work'))
 
         <div class="gallery">
           <Grid variant="offset">
-            {
-              projects.map(project => (
-                <li>
-                  <PortfolioPreview project={project} />
-                </li>
-              ))
-            }
+            {projects.map(project => (
+              <li>
+                <PortfolioPreview project={project} />
+              </li>
+            ))}
           </Grid>
         </div>
 
